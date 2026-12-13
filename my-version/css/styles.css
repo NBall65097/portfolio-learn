@@ -1,0 +1,15 @@
+/*
+  CSS is a list of rules: selector { property: value; }
+  The selector picks HTML. The properties change how it looks.
+
+  Order we are filling in:
+  1. Base
+  2. Header / navigation
+  3. Hero
+  4. Projects
+  5. About
+  6. Contact
+  7. Footer
+
+  No rules yet. The page uses the browser’s defaults until we write them.
+*/

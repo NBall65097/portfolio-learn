@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio Lab: switch between a finished Grok example and your own version."
+    />
+    <title>Portfolio Lab — Grok version / My version</title>
+    <link rel="stylesheet" href="css/switcher.css" />
+  </head>
+  <body>
+    <!--
+      This root page is a "frame" around the two sites.
+      It never replaces your work in /my-version — it only chooses
+      which folder to show in the iframe below.
+    -->
+    <header class="lab-bar">
+      <div class="lab-brand">
+        <p class="lab-kicker">Portfolio Lab</p>
+        <h1>Build a site. Peek at a finished one.</h1>
+      </div>
+
+      <div class="lab-controls">
+        <p class="lab-hint" id="lab-hint">
+          A finished example you can inspect anytime.
+        </p>
+
+        <!--
+          Two buttons, one choice. aria-pressed tells assistive tech
+          which version is currently shown. The JS file keeps this in sync.
+        -->
+        <div class="toggle" role="group" aria-label="Choose which version to view">
+          <button
+            type="button"
+            class="toggle-btn"
+            data-version="grok"
+            aria-pressed="true"
+          >
+            Grok version
+          </button>
+          <button
+            type="button"
+            class="toggle-btn"
+            data-version="mine"
+            aria-pressed="false"
+          >
+            My version
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="lab-stage">
+      <iframe
+        id="version-frame"
+        class="lab-frame"
+        src="grok-version/index.html"
+        title="Grok version portfolio"
+      ></iframe>
+    </main>
+
+    <script src="js/switcher.js"></script>
+  </body>
+</html>

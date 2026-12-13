@@ -1,0 +1,128 @@
+/* Switcher chrome only. Each portfolio has its own stylesheet. */
+
+:root {
+  --lab-bg: #141210;
+  --lab-ink: #f4efe6;
+  --lab-muted: #b7aea0;
+  --lab-line: #2c2824;
+  --lab-accent: #e8c07a;
+  --lab-mine: #8fbf9a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--lab-ink);
+  background: var(--lab-bg);
+}
+
+.lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.lab-kicker {
+  margin: 0 0 0.2rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lab-accent);
+}
+
+.lab-brand h1 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.lab-hint {
+  margin: 0;
+  max-width: 28ch;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--lab-muted);
+}
+
+.toggle {
+  display: flex;
+  padding: 0.2rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 999px;
+  background: #1c1916;
+}
+
+.toggle-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--lab-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  color: var(--lab-ink);
+}
+
+.toggle-btn[aria-pressed="true"] {
+  color: #141210;
+  background: var(--lab-accent);
+}
+
+body[data-version="mine"] .toggle-btn[aria-pressed="true"] {
+  background: var(--lab-mine);
+}
+
+.toggle-btn:focus-visible {
+  outline: 2px solid var(--lab-accent);
+  outline-offset: 3px;
+}
+
+.lab-stage {
+  min-height: 0;
+}
+
+.lab-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .lab-hint {
+    display: none;
+  }
+}
